@@ -332,7 +332,7 @@ const fileChange = () => {
  * 포트폴리오 사이트 프로젝트 기간 시작 & 종료 날짜 선택
  */
 const calendarChange = () => {
-    const startPeriod = document.querySelector('#startPeriod')
+    const startPeriod= document.querySelector('#startPeriod')
     const endPeriod = document.querySelector('#endPeriod')
 
     // 시작 기간
@@ -351,7 +351,7 @@ const calendarChange = () => {
         endPeriodData = event.target.value
         startPeriod.max = endPeriodData
 
-        if (endPeriod.value && endPeriod.value < startPeriodData) {
+        if (startPeriod.value && startPeriod.value > endPeriodData) {
             startPeriod.value = ''
             windowPopup('종료 기간이 시작 기간보다 빠를 수 없습니다.<br>시작 기간을 다시 선택해 주세요.')
         }
