@@ -233,11 +233,11 @@ const portfolioSite = () => {
             <div class="modal-date-box-wrap">
                 <div class="modal-date-box">
                     <label for="startPeriod">시작 기간: </label>
-                    <input id="startPeriod" type="date" name="startPeriod" onkeydown="return false" max="${todayDate}" pattern="\\d{4}/\\d{2}/\\d{2}" />
+                    <input id="startPeriod" type="date" name="startPeriod" onkeydown="return false" pattern="\\d{4}/\\d{2}/\\d{2}" />
                 </div>
                 <div class="modal-date-box">
                     <label for="endPeriod">종료 기간: </label>
-                    <input id="endPeriod" type="date" name="endPeriod" onkeydown="return false" max="${todayDate}" pattern="\\d{4}/\\d{2}/\\d{2}" />
+                    <input id="endPeriod" type="date" name="endPeriod" onkeydown="return false" pattern="\\d{4}/\\d{2}/\\d{2}" />
                 </div>
             </div>
             <div class="modal-select-box-wrap">
@@ -331,21 +331,31 @@ const fileChange = () => {
 /**
  * 포트폴리오 사이트 프로젝트 기간 시작 & 종료 날짜 선택
  */
-const calendarChange = (startType, endType) => {
-    let startPeriod = document.querySelector('#startPeriod')
-    let endPeriod = document.querySelector('#endPeriod')
+const calendarChange = () => {
+    const startPeriod = document.querySelector('#startPeriod')
+    const endPeriod = document.querySelector('#endPeriod')
 
-    if (startType === 'start') {
-        startPeriod.addEventListener('change', (event) => {
-            startPeriodData = event.target.value
-        })
-    }
+    // 시작 기간
+    startPeriod.addEventListener('change', (event) => {
+        startPeriodData = event.target.value
+        endPeriod.min = startPeriodData
 
-    if (endType === 'end') {
-        endPeriod.addEventListener('change', (event) => {
-            endPeriodData = event.target.value
-        })
-    }
+        if (endPeriod.value && endPeriod.value < startPeriodData) {
+            endPeriod.value = ''
+            windowPopup('시작 기간이 종료 기간보다 늦을 수 없습니다.<br>종료 기간을 다시 선택해 주세요.')
+        }
+    })
+
+    // 종료 기간
+    endPeriod.addEventListener('change', (event) => {
+        endPeriodData = event.target.value
+        startPeriod.max = endPeriodData
+
+        if (endPeriod.value && endPeriod.value < startPeriodData) {
+            startPeriod.value = ''
+            windowPopup('종료 기간이 시작 기간보다 빠를 수 없습니다.<br>시작 기간을 다시 선택해 주세요.')
+        }
+    })
 }
 
 /**
