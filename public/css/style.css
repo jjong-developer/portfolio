@@ -702,6 +702,7 @@ img {max-width: 100%;}
 .about-content ul li p {
     color: rgba(255, 255, 255, 0.9);
     line-height: unset;
+    word-break: auto-phrase;
 }
 .about-default-content {
     margin: 0 0 15px 0;
